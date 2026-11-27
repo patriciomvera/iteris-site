@@ -28,4 +28,3 @@ Glyphs are drawn at runtime from declarative markup:
 
 To preview locally: `python -m http.server` and open http://localhost:8000.
 
-The site is in English for now. Chinese and Japanese, which also group numbers by ten thousand, are planned.

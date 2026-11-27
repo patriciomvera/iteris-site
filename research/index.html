@@ -39,7 +39,7 @@
 
     <p class="eyebrow">Research</p>
     <h1>An open notation,<br>open for research.</h1>
-    <p class="lede">Iteris is a young notation with a formal core and many unanswered questions. Its first paper sets the foundations. Everything after it is open: new results, proofs, experiments, other scripts, other uses. If something here catches your eye, you are invited to work on it.</p>
+    <p class="lede">Iteris is a young notation with a formal core. Its first paper sets the foundations. Everything after it is open: new results, proofs, experiments, other scripts, other uses. You are invited to work on it.</p>
 
     <h2>Foundational paper</h2>
     <article class="card paper">
@@ -79,53 +79,13 @@
       </details>
     </article>
 
-    <h2>Open problems</h2>
-    <p class="lede">A working list. Each item is marked as an observation (checked by computer, not yet proved) or as an open direction. Claims and counterexamples are equally welcome.</p>
-
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(20rem,1fr))">
-      <div class="card problem">
-        <h3>Tower tails <span class="badge observed">Observed</span></h3>
-        <p>Every power tower <i>a</i>↑↑<i>n</i> seems to stabilise modulo 10<sup><i>k</i></sup> by height <i>k</i> + 2, and base 2 appears to reach that bound exactly. Verified for <i>k</i> = 1…5. A general proof is missing. The last node of Graham's number, for instance, is <code>5387</code>.</p>
-        <div class="flow sm" data-iteris-row="5387" style="margin:0"></div>
-        <p class="muted small">The counts of terminal nodes for <i>k</i> = 1…5 are 7, 48, 430, 4134, 40642. Is this sequence known?</p>
-      </div>
-      <div class="card problem">
-        <h3>Stroke parity in Mathlib <span class="badge open">Open</span></h3>
-        <p>The finite cases compile in Lean 4 with <code>native_decide</code>. The general theorem — no single-stroke Gray ordering of all 10<sup><i>m</i></sup> words — still needs a formal proof in Mathlib. A collaborator who enjoys formalisation would be ideal.</p>
-      </div>
-      <div class="card problem">
-        <h3>Can people read it? <span class="badge open">Open</span></h3>
-        <p>Compare exact transcription and reading time against decimal digits grouped in fours, at several display sizes, especially when a bare stem carries four zeros. No reading study exists yet.</p>
-      </div>
-      <div class="card problem">
-        <h3>Symmetry of a node <span class="badge proved">Counted</span></h3>
-        <p>Mirroring a node left–right, top–bottom, or both forms the Klein four-group. By Burnside's lemma there are 2,575 distinct glyphs up to these symmetries. Which arithmetic properties survive a mirror?</p>
-      </div>
-      <div class="card problem">
-        <h3>Images as numbers <span class="badge open">Open</span></h3>
-        <p>Each quadrant is five stroke positions, so a small picture can be rounded to valid digits and stored as an Iteris number, with an exact round trip. How robust is that encoding, and can a check node catch a one-stroke error?</p>
-      </div>
-      <div class="card problem">
-        <h3>Recursive mode <span class="badge open">Open</span></h3>
-        <p>A chain like <code>[0064][0003]</code> is positional by default. A clean marker for hyperoperator readings, one that keeps the visual style, has not been settled.</p>
-      </div>
-      <div class="card problem">
-        <h3>Myriads in other scripts <span class="badge open">Open</span></h3>
-        <p>Chinese and Japanese already group numbers by ten thousand (万, 億). How does Iteris sit next to those systems, and what would a native reader expect from it?</p>
-      </div>
-      <div class="card problem">
-        <h3>Your question <span class="badge">Open</span></h3>
-        <p>Radial layouts, error-detecting codes, typography, a physical clock face, teaching. If it can be stated precisely, it belongs on this list.</p>
-      </div>
-    </div>
-
     <section class="band" id="contribute">
       <h2>Contribute to Iteris</h2>
       <p>Iteris is meant to grow beyond its author. Proofs, counterexamples, reading experiments, new layouts, translations and software are all welcome, and every contributed result is credited.</p>
       <ul class="results" style="color:#c3d3d8">
         <li><strong style="color:#fff">Start a thread.</strong> Open an issue on the <a href="https://github.com/patriciomvera/Iteris/issues">GitHub repository</a> with your idea, question or result, or write to <a href="mailto:patricio@simbionte.org">patricio@simbionte.org</a>.</li>
         <li><strong style="color:#fff">Build on the code.</strong> The reference codec, SVG renderer and test suite use only the Python standard library.</li>
-        <li><strong style="color:#fff">Publish.</strong> Papers that extend or use Iteris will be listed on this page, next to the foundational one. Please cite it so the work stays connected.</li>
+        <li><strong style="color:#fff">Publish.</strong> If your work extends or uses Iteris, please cite the foundational paper so the work stays connected.</li>
       </ul>
       <div class="actions">
         <a class="btn primary" href="https://github.com/patriciomvera/Iteris/issues/new">Open an issue</a>
