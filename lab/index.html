@@ -67,6 +67,20 @@
         <div id="flow" class="flow"></div>
         <p id="empty" class="muted" style="text-align:center" hidden>Type a number to see its glyphs.</p>
       </div>
+      <div class="reading-key">
+        <svg class="key-glyph" viewBox="-20 -4 40 108" aria-hidden="true"><path d="M0 0V100" stroke="currentColor" stroke-width="2.5"/></svg>
+        <div>
+          <h3>A bare stem is zero</h3>
+          <p>Between other nodes, it keeps the place of four zeros.</p>
+        </div>
+      </div>
+      <div id="period-key" class="reading-key is-period" hidden>
+        <svg class="key-glyph" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 8H36 M13 15V40 M27 15V40" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+        <div>
+          <h3>The bar marks the period</h3>
+          <p>Every node under the bar repeats, in that order, forever. For example, 1/7 = 0.(142857): the nodes 1428 5714 2857 repeat without end.</p>
+        </div>
+      </div>
     </section>
 
     <h2>Clock</h2>
@@ -110,6 +124,7 @@
         const flow = document.getElementById("flow");
         const empty = document.getElementById("empty");
         const defaultHint = hint.textContent;
+        const periodKey = document.getElementById("period-key");
         function render() {
           const v = Iteris.parse(input.value);
           const invalid = !v && input.value.trim() !== "";
@@ -120,6 +135,7 @@
           flow.hidden = !v;
           flow.replaceChildren();
           counts.textContent = "";
+          periodKey.hidden = !v || !v.periodBlocks.length;
           if (!v) return;
           flow.append(Iteris.row(v));
           const nodes = v.integerBlocks.length + v.fractionalBlocks.length + v.periodBlocks.length;

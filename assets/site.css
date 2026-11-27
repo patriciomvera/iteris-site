@@ -165,3 +165,10 @@ td code { color: var(--teal); }
 .site-footer { border-top: 1px solid var(--line); padding-block: 2rem 2.5rem; margin-top: 2rem; color: var(--secondary); font-size: .9rem; }
 .site-footer .shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 .site-footer a { color: var(--secondary); }
+
+/* Reading keys under the converter */
+.reading-key { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .75rem 1rem; padding: 1rem clamp(.95rem, 3vw, 1.65rem); border-top: 1px solid var(--line); }
+.reading-key h3 { font-size: 1rem; margin: 0 0 .15rem; }
+.reading-key p { color: var(--secondary); font-size: .875rem; margin: 0; }
+.key-glyph { width: 2rem; height: 2.8rem; color: var(--teal); }
+.reading-key.is-period .key-glyph { color: var(--warm); }
