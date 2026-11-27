@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iteris — a base-10,000 numeral notation</title>
+  <meta name="description" content="Iteris writes every block of four decimal digits as a single Cistercian-style glyph. An open notation with a foundational paper, a reference implementation and open problems.">
+  <link rel="canonical" href="https://iterisnotation.org/">
+  <meta property="og:title" content="Iteris — a base-10,000 numeral notation">
+  <meta property="og:description" content="Iteris writes every block of four decimal digits as a single Cistercian-style glyph. An open notation with a foundational paper, a reference implementation and open problems.">
+  <meta property="og:url" content="https://iterisnotation.org/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/iteris.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="/" aria-label="Iteris home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="-24 0 48 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+            <path d="M0 4V96 M0 10H20V30 M0 90H-20"/>
+          </svg>
+        </span>
+        Iteris
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/spec/">Spec</a>
+        <a href="/lab/">Lab</a>
+        <a href="/history/">History</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">A new way to count</p>
+        <h1>Four digits.<br>One glyph.</h1>
+        <p class="lede">Iteris is a base-10,000 positional notation. It extends medieval Cistercian numerals so that every block of four decimal digits becomes one compound glyph, and a row of glyphs can write any rational number exactly.</p>
+        <div class="actions">
+          <a class="btn primary" href="/research/">Read the foundational paper</a>
+          <a class="btn" href="/lab/">Try the converter</a>
+        </div>
+      </div>
+      <figure class="hero-glyph" aria-live="polite">
+        <div class="big" id="clock-glyph"></div>
+        <div class="time" id="clock-time">--:--</div>
+        <figcaption class="caption">The time right now, as a single Iteris node.</figcaption>
+      </figure>
+    </section>
+
+    <h2>How to read a node</h2>
+    <p class="lede">A vertical stem divides the glyph into four quadrants. Each quadrant holds one decimal digit, drawn with at most three short strokes.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="flow sm" data-iteris-row="1" data-labels="off" style="margin:0"></div>
+        <h3>Units · upper right</h3>
+        <p class="muted small">The digit 1 is a single stroke at the top right of the stem.</p>
+      </div>
+      <div class="card">
+        <div class="flow sm" data-iteris-row="10" data-labels="off" style="margin:0"></div>
+        <h3>Tens · upper left</h3>
+        <p class="muted small">The same stroke, mirrored to the left, is worth ten.</p>
+      </div>
+      <div class="card">
+        <div class="flow sm" data-iteris-row="100" data-labels="off" style="margin:0"></div>
+        <h3>Hundreds · lower right</h3>
+        <p class="muted small">Mirrored downward, it is worth one hundred.</p>
+      </div>
+      <div class="card">
+        <div class="flow sm" data-iteris-row="1000" data-labels="off" style="margin:0"></div>
+        <h3>Thousands · lower left</h3>
+        <p class="muted small">Both reflections together: one thousand.</p>
+      </div>
+    </div>
+
+    <h2>Then write them in a row</h2>
+    <p class="lede">Nodes line up from left to right like digits in base 10,000. A bare stem holds four zeros. A radix point separates the fraction, and an overbar marks a repeating period.</p>
+    <div class="stage" style="margin-top:1rem">
+      <div data-iteris-row="-1200000034.5"></div>
+    </div>
+    <div class="stage" style="margin-top:.8rem">
+      <div data-iteris-row="0.(142857)"></div>
+    </div>
+    <p class="muted small" style="margin-top:.6rem">Top: −12&thinsp;0000&thinsp;0034.5, read in blocks of four. The middle node is a bare stem: four zeros that keep their place. Bottom: 1/7, whose six-digit decimal period becomes three repeating nodes.</p>
+
+    <h2>Why it exists</h2>
+    <div class="grid">
+      <a class="card" href="/research/">
+        <p class="eyebrow">Research</p>
+        <h3>A foundational paper, and an open invitation</h3>
+        <p class="muted">Canonical rationals, the geometry of carries, and a list of open problems waiting for contributors.</p>
+      </a>
+      <a class="card" href="/spec/">
+        <p class="eyebrow">Spec</p>
+        <h3>Core v1.0</h3>
+        <p class="muted">The exact rules: node values, stroke geometry, recurring decimals and layout.</p>
+      </a>
+      <a class="card" href="/lab/">
+        <p class="eyebrow">Lab</p>
+        <h3>Play with it</h3>
+        <p class="muted">Convert any number, watch the clock, and explore the mirror symmetries of a node.</p>
+      </a>
+      <a class="card" href="/history/">
+        <p class="eyebrow">History</p>
+        <h3>From monks to myriads</h3>
+        <p class="muted">Thirteenth-century Cistercian ciphers and how Iteris grew out of them.</p>
+      </a>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const host = document.getElementById("clock-glyph");
+        const label = document.getElementById("clock-time");
+        function tick() {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          host.replaceChildren(Iteris.glyph(hh + mm, { label: `Iteris node ${hh}${mm}`, strokeWidth: 2.2 }));
+          label.textContent = `${hh}:${mm}`;
+          setTimeout(tick, (60 - now.getSeconds()) * 1000 + 50);
+        }
+        tick();
+      });
+    </script>
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <p>Iteris · a base-10,000 numeral notation by <a href="https://orcid.org/0009-0004-5384-5952">Patricio M. Vera</a> · part of <a href="https://simbionte.org">Simbionte</a></p>
+      <p><a href="https://github.com/patriciomvera/Iteris">Code &amp; spec on GitHub</a> · <a href="https://doi.org/10.5281/zenodo.24569612">DOI 10.5281/zenodo.24569612</a></p>
+    </div>
+  </footer>
+</body>
+</html>

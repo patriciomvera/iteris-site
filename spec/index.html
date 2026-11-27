@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spec — Iteris Core v1.0</title>
+  <meta name="description" content="Iteris Core v1.0: node values, quadrant geometry, stroke primitives, recurring decimals and the horizontal layout.">
+  <link rel="canonical" href="https://iterisnotation.org/spec/">
+  <meta property="og:title" content="Spec — Iteris Core v1.0">
+  <meta property="og:description" content="Iteris Core v1.0: node values, quadrant geometry, stroke primitives, recurring decimals and the horizontal layout.">
+  <meta property="og:url" content="https://iterisnotation.org/spec/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/iteris.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="/" aria-label="Iteris home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="-24 0 48 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+            <path d="M0 4V96 M0 10H20V30 M0 90H-20"/>
+          </svg>
+        </span>
+        Iteris
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/spec/">Spec</a>
+        <a href="/lab/">Lab</a>
+        <a href="/history/">History</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+
+    <p class="eyebrow">Specification</p>
+    <h1>Iteris Core v1.0</h1>
+    <p class="lede">A base-10,000 spatial writing system. This page summarises the core rules. The full draft, with every edge case, lives in the repository.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/patriciomvera/Iteris/blob/main/docs/ITERIS_CORE_v1.0.md">Full Core v1.0 draft</a>
+      <a class="btn" href="https://github.com/patriciomvera/Iteris/tree/main/iteris">Python reference codec</a>
+    </div>
+
+    <h2>Values</h2>
+    <p>Let <i>B</i> = 10<sup>4</sup>. A numeral has a sign, an integer chain of nodes, an optional fractional prefix and an optional repeating period. Every node holds an integer from <code>0000</code> to <code>9999</code>, most significant first. Zero is written as a single bare stem with a positive sign.</p>
+
+    <h2>Ten digits, five strokes</h2>
+    <p>Every digit is drawn in the upper-right quadrant (D1) from five possible segments, then reflected into the other three quadrants.</p>
+    <div class="card"><div class="digit-strip"><div class="glyph-cell"><div class="g" data-iteris-node="0"></div><span>0</span></div><div class="glyph-cell"><div class="g" data-iteris-node="1"></div><span>1</span></div><div class="glyph-cell"><div class="g" data-iteris-node="2"></div><span>2</span></div><div class="glyph-cell"><div class="g" data-iteris-node="3"></div><span>3</span></div><div class="glyph-cell"><div class="g" data-iteris-node="4"></div><span>4</span></div><div class="glyph-cell"><div class="g" data-iteris-node="5"></div><span>5</span></div><div class="glyph-cell"><div class="g" data-iteris-node="6"></div><span>6</span></div><div class="glyph-cell"><div class="g" data-iteris-node="7"></div><span>7</span></div><div class="glyph-cell"><div class="g" data-iteris-node="8"></div><span>8</span></div><div class="glyph-cell"><div class="g" data-iteris-node="9"></div><span>9</span></div></div></div>
+    <div class="table-wrap" style="margin-top:1rem">
+      <table>
+        <thead><tr><th>Quadrant</th><th>Position</th><th>Weight</th><th>Transform from D1</th></tr></thead>
+        <tbody>
+          <tr><td>D1</td><td>Upper right</td><td>1</td><td>(x, y)</td></tr>
+          <tr><td>D2</td><td>Upper left</td><td>10</td><td>(−x, y)</td></tr>
+          <tr><td>D3</td><td>Lower right</td><td>100</td><td>(x, H − y)</td></tr>
+          <tr><td>D4</td><td>Lower left</td><td>1,000</td><td>(−x, H − y)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small" style="margin-top:.6rem">Geometry: node height <i>H</i>, quadrant width <i>W</i> = <i>H</i>/5, strokes between <i>H</i>/10 and 3<i>H</i>/10 from the end of the stem. Primitives: p1 and p2 horizontal, p3 and p4 diagonal, p6 vertical.</p>
+
+    <h2>Finite decimals</h2>
+    <p>Right-align the integer digits and left-align the fractional digits into blocks of four, padding the open ends with zeros. Zero blocks between nonzero blocks keep their full position.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Input</th><th>Integer nodes</th><th>Fractional nodes</th><th>Iteris</th></tr></thead>
+        <tbody><tr><td><code>9999</code></td><td><code>9999</code></td><td><code></code></td><td><div class="flow sm" data-iteris-row="9999" data-labels="off"></div></td></tr><tr><td><code>10000</code></td><td><code>0001 0000</code></td><td><code></code></td><td><div class="flow sm" data-iteris-row="10000" data-labels="off"></div></td></tr><tr><td><code>100000005</code></td><td><code>0001 0000 0005</code></td><td><code></code></td><td><div class="flow sm" data-iteris-row="100000005" data-labels="off"></div></td></tr><tr><td><code>0.07</code></td><td><code>0000</code></td><td><code>0700</code></td><td><div class="flow sm" data-iteris-row="0.07" data-labels="off"></div></td></tr><tr><td><code>0.00000001</code></td><td><code>0000</code></td><td><code>0000 0001</code></td><td><div class="flow sm" data-iteris-row="0.00000001" data-labels="off"></div></td></tr><tr><td><code>-3.14159</code></td><td><code>0003</code></td><td><code>1415 9000</code></td><td><div class="flow sm" data-iteris-row="-3.14159" data-labels="off"></div></td></tr></tbody>
+      </table>
+    </div>
+
+    <h2>Recurring decimals</h2>
+    <p>Every rational number has exactly one canonical Iteris form. Write the absolute value as a reduced fraction, emit base-10,000 nodes by long division, and stop at the first repeated remainder. The nodes from that point form the shortest period, marked with an overbar. Periods made only of zeros or only of nines become the equivalent terminating numeral.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Value</th><th>Input</th><th>Period</th><th>Iteris</th></tr></thead>
+        <tbody><tr><td>1/3</td><td><code>0.(3)</code></td><td><code>[3333]</code></td><td><div class="flow sm" data-iteris-row="0.(3)" data-labels="off"></div></td></tr><tr><td>1/6</td><td><code>0.1(6)</code></td><td><code>[6666] after prefix [1666]</code></td><td><div class="flow sm" data-iteris-row="0.1(6)" data-labels="off"></div></td></tr><tr><td>1/7</td><td><code>0.(142857)</code></td><td><code>[1428] [5714] [2857]</code></td><td><div class="flow sm" data-iteris-row="0.(142857)" data-labels="off"></div></td></tr><tr><td>1/11</td><td><code>0.(09)</code></td><td><code>[0909]</code></td><td><div class="flow sm" data-iteris-row="0.(09)" data-labels="off"></div></td></tr></tbody>
+      </table>
+    </div>
+
+    <h2>Layout</h2>
+    <p>The reference layout reads left to right: minus sign, integer nodes, radix point, fractional prefix, then one copy of the period under its overbar. Each node occupies a slot three quadrants wide; the minus sign and radix point occupy one quadrant each. A vertical variant stacks each chain down a single continuous stem. In expressions, Iteris numerals simply replace decimal numerals; operators and precedence keep their usual meaning.</p>
+
+    <h2>Scope and history</h2>
+    <p>Core v1.0 is a draft under review. Recursive (hyperoperator) readings, radial layouts and quantum interpretations are kept outside the core on purpose and tracked as open questions. Earlier versions, from Notation v0.1 to the exploratory Spec v0.5, are archived in the repository.</p>
+    <p><a href="https://github.com/patriciomvera/Iteris/tree/main/docs/history">Specification archive →</a></p>
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <p>Iteris · a base-10,000 numeral notation by <a href="https://orcid.org/0009-0004-5384-5952">Patricio M. Vera</a> · part of <a href="https://simbionte.org">Simbionte</a></p>
+      <p><a href="https://github.com/patriciomvera/Iteris">Code &amp; spec on GitHub</a> · <a href="https://doi.org/10.5281/zenodo.24569612">DOI 10.5281/zenodo.24569612</a></p>
+    </div>
+  </footer>
+</body>
+</html>

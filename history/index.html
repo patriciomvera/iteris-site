@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History — Iteris</title>
+  <meta name="description" content="From thirteenth-century Cistercian ciphers to Iteris, a base-10,000 notation for every rational number.">
+  <link rel="canonical" href="https://iterisnotation.org/history/">
+  <meta property="og:title" content="History — Iteris">
+  <meta property="og:description" content="From thirteenth-century Cistercian ciphers to Iteris, a base-10,000 notation for every rational number.">
+  <meta property="og:url" content="https://iterisnotation.org/history/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/iteris.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="/" aria-label="Iteris home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="-24 0 48 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+            <path d="M0 4V96 M0 10H20V30 M0 90H-20"/>
+          </svg>
+        </span>
+        Iteris
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/spec/">Spec</a>
+        <a href="/lab/">Lab</a>
+        <a href="/history/">History</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+
+    <p class="eyebrow">History</p>
+    <h1>From monks to myriads</h1>
+    <p class="lede">Iteris begins in medieval manuscripts and takes its name from the Latin <i>iter</i>: journey, path. It is a path that keeps iterating.</p>
+
+    <h2>Cistercian numerals</h2>
+    <div class="hero" style="align-items:start">
+      <div>
+        <p>Cistercian numerals appear in medieval manuscripts by the late thirteenth century. Scribes used them for folio numbers, indexes and subdivisions of texts. A single compound glyph wrote any number from 1 to 9,999 by placing strokes for units, tens, hundreds and thousands around one shared stem.</p>
+        <p>Historical forms differed in how they drew the strokes and arranged the digits, and both horizontal and vertical stems were in use.</p>
+        <p>David A. King documents the manuscripts, scientific instruments and later uses in <i>The Ciphers of the Monks: A Forgotten Number-Notation of the Middle Ages</i> (Franz Steiner, 2001).</p>
+        <p class="small"><a href="https://www.unicode.org/L2/L2020/20290-cistercian-digits.pdf">Miller's historical survey (Unicode proposal)</a> · <a href="https://mathworld.wolfram.com/CistercianNumerals.html">MathWorld</a> · <a href="https://catalogue.bnf.fr/ark:/12148/cb39031496f">King's book at the BnF</a></p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div class="flow" data-iteris-row="1234" style="margin:0 auto"></div>
+        <p class="muted small" style="margin:0">One glyph, four digits: 1234.</p>
+      </div>
+    </div>
+
+    <h2>What Iteris adds</h2>
+    <p>The monks stopped at 9,999. Iteris treats each glyph as one digit of base 10,000 and keeps going: chains of nodes for large integers, a bare stem for a block of four zeros, a radix point for fractions, and an overbar for repeating periods. With those few additions every rational number has exactly one canonical form.</p>
+    <p>Grouping by ten thousand is not new either. Chinese and Japanese count in myriads (万, 億), which is one reason translations into those languages are planned.</p>
+
+    <h2>Timeline</h2>
+    <ul class="timeline" style="margin-top:1rem">
+      <li><time>c. 1300</time><p>Cistercian numerals in use in monastic manuscripts.</p></li>
+      <li><time>Origin</time><p>An interactive <a href="https://github.com/patriciomvera/Cistercian">Cistercian numerals site</a> becomes the historical and visual starting point.</p></li>
+      <li><time>Drafts</time><p>Notation v0.1 to Spec v0.5: base 10,000, vertical chains, the radix anchor, and many explorations, with AI systems engaged as reviewers and collaborators.</p></li>
+      <li><time>Core</time><p>Core v1.0 draft separates the positional core from recursive and quantum extensions. Python codec, SVG renderer and test suite published.</p></li>
+      <li><time>Nov 2026</time><p>Foundational paper <a href="/research/">Rational Numerals and Carry Geometry in Iteris</a> published on Hexagon and Zenodo, with finite checks in Lean 4.</p></li>
+      <li><time>Next</time><p>More papers, more contributors, and perhaps a watch.</p></li>
+    </ul>
+    <p><a href="https://github.com/patriciomvera/Iteris/tree/main/docs/history">Read the archived specifications →</a></p>
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <p>Iteris · a base-10,000 numeral notation by <a href="https://orcid.org/0009-0004-5384-5952">Patricio M. Vera</a> · part of <a href="https://simbionte.org">Simbionte</a></p>
+      <p><a href="https://github.com/patriciomvera/Iteris">Code &amp; spec on GitHub</a> · <a href="https://doi.org/10.5281/zenodo.24569612">DOI 10.5281/zenodo.24569612</a></p>
+    </div>
+  </footer>
+</body>
+</html>

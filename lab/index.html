@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab — Iteris</title>
+  <meta name="description" content="Convert any decimal or recurring number to Iteris, watch an Iteris clock, and explore the mirror symmetries of a node.">
+  <link rel="canonical" href="https://iterisnotation.org/lab/">
+  <meta property="og:title" content="Lab — Iteris">
+  <meta property="og:description" content="Convert any decimal or recurring number to Iteris, watch an Iteris clock, and explore the mirror symmetries of a node.">
+  <meta property="og:url" content="https://iterisnotation.org/lab/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/iteris.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="/" aria-label="Iteris home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="-24 0 48 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+            <path d="M0 4V96 M0 10H20V30 M0 90H-20"/>
+          </svg>
+        </span>
+        Iteris
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/spec/">Spec</a>
+        <a href="/lab/">Lab</a>
+        <a href="/history/">History</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+
+    <p class="eyebrow">Lab</p>
+    <h1>Play with Iteris</h1>
+    <p class="lede">Everything here runs in your browser.</p>
+
+    <h2>Converter</h2>
+    <section class="workbench" aria-label="Converter">
+      <div class="controls">
+        <label for="decimal-input" class="input-label">Decimal number</label>
+        <input id="decimal-input" class="number-input" type="text" value="1200000034" autocomplete="off" spellcheck="false" autocapitalize="off" aria-describedby="input-hint" aria-invalid="false">
+        <p id="input-hint" class="hint" aria-live="polite">Use a decimal point, and put a repeating period in parentheses, as in 0.1(6).</p>
+        <div class="examples" aria-label="Examples">
+          <span>Examples</span>
+          <button type="button" data-number="9999">9,999</button>
+          <button type="button" data-number="10000">10,000</button>
+          <button type="button" data-number="1200000034">Zero block</button>
+          <button type="button" data-number="-0.00000001">Negative fraction</button>
+          <button type="button" data-number="0.(3)">1/3</button>
+          <button type="button" data-number="0.1(6)">1/6</button>
+          <button type="button" data-number="0.(142857)">1/7</button>
+          <button type="button" data-number="3.14159265358979323846264338327950">π, 32 digits</button>
+        </div>
+      </div>
+      <div class="bar">
+        <div><strong>Iteris</strong> <span id="counts" class="muted small" aria-live="polite"></span></div>
+        <label class="toggle"><input id="decimal-toggle" type="checkbox" checked> Show grouped decimals</label>
+      </div>
+      <div class="stage" role="region" aria-label="Iteris glyph row" tabindex="0">
+        <div id="flow" class="flow"></div>
+        <p id="empty" class="muted" style="text-align:center" hidden>Type a number to see its glyphs.</p>
+      </div>
+    </section>
+
+    <h2>Clock</h2>
+    <p class="lede">Hours and minutes fit in one node. The counter shows how many strokes change each minute.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); align-items:center">
+      <div class="hero-glyph">
+        <div class="big" id="clock" style="height:13rem;width:7.5rem"></div>
+        <div class="time" id="clock-time">--:--</div>
+      </div>
+      <div class="card">
+        <h3>Strokes on the face</h3>
+        <p style="font:600 2.4rem/1 var(--mono)" id="stroke-now">–</p>
+        <h3 style="margin-top:1rem">Changed since last minute</h3>
+        <p style="font:600 2.4rem/1 var(--mono); color:var(--warm)" id="stroke-delta">–</p>
+        <p class="muted small">Counting in order wastes strokes at every carry. The foundational paper finds the cheapest possible ordering of all 10,000 nodes.</p>
+      </div>
+    </div>
+
+    <h2>Mirrors</h2>
+    <p class="lede">Reflecting a node gives another valid node. Rotating it half a turn reverses its four digits.</p>
+    <div class="workbench">
+      <div class="controls">
+        <label for="mirror-input" class="input-label">Node (0–9999)</label>
+        <input id="mirror-input" class="number-input" type="text" inputmode="numeric" value="1236" maxlength="4" autocomplete="off">
+      </div>
+      <div class="controls" style="border-top:1px solid var(--line)">
+        <div class="mirror-grid" id="mirrors"></div>
+        <p class="muted small" id="mirror-note" style="margin:1rem 0 0"></p>
+      </div>
+    </div>
+
+    <h2>All 36 digit placements</h2>
+    <div class="card" style="overflow-x:auto"><div id="chart"></div></div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Converter
+        const input = document.getElementById("decimal-input");
+        const hint = document.getElementById("input-hint");
+        const counts = document.getElementById("counts");
+        const flow = document.getElementById("flow");
+        const empty = document.getElementById("empty");
+        const defaultHint = hint.textContent;
+        function render() {
+          const v = Iteris.parse(input.value);
+          const invalid = !v && input.value.trim() !== "";
+          input.setAttribute("aria-invalid", String(invalid));
+          hint.classList.toggle("is-error", invalid);
+          hint.textContent = invalid ? "Try a number such as -12.34 or 0.1(6)." : defaultHint;
+          empty.hidden = Boolean(v);
+          flow.hidden = !v;
+          flow.replaceChildren();
+          counts.textContent = "";
+          if (!v) return;
+          flow.append(Iteris.row(v));
+          const nodes = v.integerBlocks.length + v.fractionalBlocks.length + v.periodBlocks.length;
+          const all = [...v.integerBlocks, ...v.fractionalBlocks, ...v.periodBlocks];
+          const strokes = all.reduce((n, b) => n + Iteris.strokeCount(b), 0);
+          counts.textContent = `· ${nodes} node${nodes === 1 ? "" : "s"} · ${strokes} stroke${strokes === 1 ? "" : "s"}` + (v.periodBlocks.length ? ` · period of ${v.periodBlocks.length}` : "");
+        }
+        input.addEventListener("input", render);
+        document.getElementById("decimal-toggle").addEventListener("change", (e) => flow.classList.toggle("without-decimal", !e.target.checked));
+        document.querySelectorAll("[data-number]").forEach((b) => b.addEventListener("click", () => { input.value = b.dataset.number; render(); }));
+        render();
+
+        // Clock
+        const clock = document.getElementById("clock");
+        let previous = null;
+        function diff(a, b) {
+          let n = 0;
+          for (let i = 0; i < 4; i++) {
+            const x = new Set(Iteris.digitStrokes[a[i]]), y = new Set(Iteris.digitStrokes[b[i]]);
+            for (const s of x) if (!y.has(s)) n++;
+            for (const s of y) if (!x.has(s)) n++;
+          }
+          return n;
+        }
+        function tick() {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0");
+          const node = hh + mm;
+          const prev = previous || (() => { const p = new Date(now.getTime() - 60000); return String(p.getHours()).padStart(2, "0") + String(p.getMinutes()).padStart(2, "0"); })();
+          clock.replaceChildren(Iteris.glyph(node, { strokeWidth: 2.2 }));
+          document.getElementById("clock-time").textContent = `${hh}:${mm}`;
+          document.getElementById("stroke-now").textContent = Iteris.strokeCount(node);
+          document.getElementById("stroke-delta").textContent = diff(prev, node);
+          previous = node;
+          setTimeout(tick, (60 - now.getSeconds()) * 1000 + 50);
+        }
+        tick();
+
+        // Mirrors
+        const mi = document.getElementById("mirror-input");
+        const grid = document.getElementById("mirrors");
+        const note = document.getElementById("mirror-note");
+        function mirrors() {
+          const raw = mi.value.replace(/\D/g, "").slice(0, 4);
+          const n = raw.padStart(4, "0");
+          const [a, b, c, d] = n; // thousands, hundreds, tens, units
+          const views = [
+            ["Original", n],
+            ["Left ↔ right", b + a + d + c],
+            ["Top ↕ bottom", c + d + a + b],
+            ["Half turn", d + c + b + a],
+          ];
+          grid.replaceChildren(...views.map(([label, v]) => {
+            const cell = document.createElement("div");
+            const g = document.createElement("div");
+            g.className = "g";
+            g.append(Iteris.glyph(v, { strokeWidth: 2.4 }));
+            cell.innerHTML = `<div class="lab">${label}</div>`;
+            cell.append(g);
+            const val = document.createElement("div");
+            val.className = "val";
+            val.textContent = String(Number(v));
+            cell.append(val);
+            return cell;
+          }));
+          const distinct = new Set(views.map((x) => x[1])).size;
+          note.textContent = distinct === 1 ? "This node is symmetric under every mirror." :
+            `${distinct} distinct glyphs in this symmetry class. Across all 10,000 nodes there are 2,575 classes.`;
+        }
+        mi.addEventListener("input", mirrors);
+        mirrors();
+
+        // Reference chart
+        const chart = document.getElementById("chart");
+        const table = document.createElement("table");
+        table.innerHTML = "<thead><tr><th>Digit</th><th>Units</th><th>Tens</th><th>Hundreds</th><th>Thousands</th></tr></thead>";
+        const body = document.createElement("tbody");
+        for (let d = 1; d <= 9; d++) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td><strong style="font-family:var(--mono)">${d}</strong></td>`;
+          [d, d * 10, d * 100, d * 1000].forEach((v) => {
+            const td = document.createElement("td");
+            const g = document.createElement("div");
+            g.style.cssText = "width:2.2rem;height:3.8rem";
+            g.append(Iteris.glyph(v, { strokeWidth: 3 }));
+            td.append(g);
+            tr.append(td);
+          });
+          body.append(tr);
+        }
+        table.append(body);
+        chart.append(table);
+      });
+    </script>
+
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <p>Iteris · a base-10,000 numeral notation by <a href="https://orcid.org/0009-0004-5384-5952">Patricio M. Vera</a> · part of <a href="https://simbionte.org">Simbionte</a></p>
+      <p><a href="https://github.com/patriciomvera/Iteris">Code &amp; spec on GitHub</a> · <a href="https://doi.org/10.5281/zenodo.24569612">DOI 10.5281/zenodo.24569612</a></p>
+    </div>
+  </footer>
+</body>
+</html>
