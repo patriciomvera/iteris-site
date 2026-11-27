@@ -53,7 +53,8 @@
           <div class="sec" id="clock-seconds" title="Seconds"></div>
         </div>
         <div class="time" id="clock-time">--:--</div>
-        <figcaption class="caption">Hours and minutes in one node; the small node counts the seconds.</figcaption>
+        <div class="edits" id="clock-edits" aria-hidden="true"></div>
+        <figcaption class="caption">Hours and minutes in one node; the small node counts the seconds. Each tick edits the glyph: <span class="plus">new strokes</span> flash in, <span class="minus">lost strokes</span> fade out.</figcaption>
       </figure>
     </section>
 
@@ -121,18 +122,26 @@
         const host = document.getElementById("clock-glyph");
         const label = document.getElementById("clock-time");
         const secHost = document.getElementById("clock-seconds");
-        let lastMinute = "";
+        const edits = document.getElementById("clock-edits");
+        let prevHM = null, prevS = null;
         function tick() {
           const now = new Date();
           const hh = String(now.getHours()).padStart(2, "0");
           const mm = String(now.getMinutes()).padStart(2, "0");
           const ss = String(now.getSeconds()).padStart(2, "0");
-          if (hh + mm !== lastMinute) {
-            host.replaceChildren(Iteris.glyph(hh + mm, { label: `Iteris node ${hh}${mm}`, strokeWidth: 2.2 }));
-            lastMinute = hh + mm;
+          let added = 0, removed = 0;
+          if (hh + mm !== prevHM) {
+            const d = Iteris.diffGlyph(prevHM, hh + mm, { label: `Iteris node ${hh}${mm}`, strokeWidth: 2.2 });
+            host.replaceChildren(d.svg);
+            if (prevHM !== null) { added += d.added; removed += d.removed; }
+            prevHM = hh + mm;
           }
-          secHost.replaceChildren(Iteris.glyph(ss, { label: `Seconds ${ss}`, strokeWidth: 3.2 }));
+          const ds = Iteris.diffGlyph(prevS, ss, { label: `Seconds ${ss}`, strokeWidth: 3.2 });
+          secHost.replaceChildren(ds.svg);
+          if (prevS !== null) { added += ds.added; removed += ds.removed; }
+          prevS = ss;
           label.textContent = `${hh}:${mm}:${ss}`;
+          edits.innerHTML = `<span class="plus">+${added}</span> / <span class="minus">−${removed}</span> stroke${added + removed === 1 ? "" : "s"}`;
           setTimeout(tick, 1000 - now.getMilliseconds() + 10);
         }
         tick();

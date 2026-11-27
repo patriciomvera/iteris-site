@@ -178,3 +178,15 @@ td code { color: var(--teal); }
 .clock-pair .big { margin-inline: 0; }
 .clock-pair .sec { width: 3.6rem; height: 6.4rem; color: var(--warm); }
 .clock-pair .sec svg { width: 100%; height: 100%; }
+
+/* Stroke edits on the live clock */
+:root { --added: #1f9d6b; --removed: #d0604a; }
+.stroke-added { animation: stroke-in .8s ease-out forwards; }
+.stroke-removed { animation: stroke-out .8s ease-in forwards; }
+@keyframes stroke-in { from { stroke: var(--added); stroke-width: 4.5; } to { stroke: currentColor; } }
+.stroke-removed { stroke-dasharray: 3 3; }
+@keyframes stroke-out { from { stroke: var(--removed); opacity: .9; } to { stroke: var(--removed); opacity: 0; } }
+.hero-glyph .edits { font: 600 .95rem/1 var(--mono); margin-top: .45rem; color: var(--secondary); min-height: 1rem; }
+.plus { color: var(--added); font-weight: 650; }
+.minus { color: var(--removed); font-weight: 650; }
+@media (prefers-reduced-motion: reduce) { .stroke-added, .stroke-removed { animation-duration: .01s; } }

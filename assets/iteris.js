@@ -97,6 +97,46 @@ const Iteris = (() => {
     return cmds.join(" ");
   }
 
+  /** The individual stroke segments of a node, as "x1 y1 x2 y2" keys (stem excluded). */
+  function segments(block) {
+    block = String(block).padStart(4, "0");
+    const out = [];
+    reflections.forEach(([xs, ys, yo], q) => {
+      const digit = block.charCodeAt(3 - q) - 48;
+      for (const s of digitStrokes[digit]) {
+        const [x1, y1, x2, y2] = primitives[s];
+        out.push(`${xs * x1} ${yo + ys * y1} ${xs * x2} ${yo + ys * y2}`);
+      }
+    });
+    return out;
+  }
+
+  /**
+   * A node drawn as the edit from `from` to `to`: strokes that appear are
+   * marked .added, strokes that disappear are drawn once more as .removed.
+   * Returns { svg, added, removed }.
+   */
+  function diffGlyph(from, to, { label, strokeWidth = 2.6 } = {}) {
+    const before = new Set(from == null ? segments(to) : segments(from));
+    const after = segments(to);
+    const afterSet = new Set(after);
+    const svg = el("svg", { viewBox: "-30 -4 60 108", role: "img", "aria-label": label || `Iteris node ${String(to).padStart(4, "0")}`, class: "iteris-glyph" });
+    const common = { fill: "none", stroke: "currentColor", "stroke-width": strokeWidth, "stroke-linecap": "round", "stroke-linejoin": "round" };
+    const line = (key, cls) => {
+      const [x1, y1, x2, y2] = key.split(" ");
+      return el("line", { x1, y1, x2, y2, class: cls, ...common });
+    };
+    svg.append(el("path", { d: "M0 0V100", ...common }));
+    let added = 0, removed = 0;
+    for (const key of before) if (!afterSet.has(key)) { svg.append(line(key, "stroke-removed")); removed++; }
+    for (const key of after) {
+      const isNew = !before.has(key);
+      if (isNew) added++;
+      svg.append(line(key, isNew ? "stroke-added" : ""));
+    }
+    return { svg, added, removed };
+  }
+
   function strokeCount(block) {
     return [...String(block).padStart(4, "0")].reduce((n, d) => n + digitStrokes[d].length, 0);
   }
@@ -168,7 +208,7 @@ const Iteris = (() => {
     });
   }
 
-  return { parse, glyph, row, nodePath, strokeCount, hydrate, digitStrokes };
+  return { parse, glyph, row, nodePath, segments, diffGlyph, strokeCount, hydrate, digitStrokes };
 })();
 
 document.addEventListener("DOMContentLoaded", () => {
