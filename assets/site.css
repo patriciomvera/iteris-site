@@ -172,3 +172,9 @@ td code { color: var(--teal); }
 .reading-key p { color: var(--secondary); font-size: .875rem; margin: 0; }
 .key-glyph { width: 2rem; height: 2.8rem; color: var(--teal); }
 .reading-key.is-period .key-glyph { color: var(--warm); }
+
+/* Hero clock: hours/minutes node plus a smaller seconds node */
+.clock-pair { display: flex; align-items: flex-end; justify-content: center; gap: .6rem; }
+.clock-pair .big { margin-inline: 0; }
+.clock-pair .sec { width: 3.6rem; height: 6.4rem; color: var(--warm); }
+.clock-pair .sec svg { width: 100%; height: 100%; }

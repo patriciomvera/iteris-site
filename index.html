@@ -48,9 +48,12 @@
         </div>
       </div>
       <figure class="hero-glyph" aria-live="polite">
-        <div class="big" id="clock-glyph"></div>
+        <div class="clock-pair">
+          <div class="big" id="clock-glyph"></div>
+          <div class="sec" id="clock-seconds" title="Seconds"></div>
+        </div>
         <div class="time" id="clock-time">--:--</div>
-        <figcaption class="caption">The time right now, as a single Iteris node.</figcaption>
+        <figcaption class="caption">Hours and minutes in one node; the small node counts the seconds.</figcaption>
       </figure>
     </section>
 
@@ -117,13 +120,20 @@
       document.addEventListener("DOMContentLoaded", () => {
         const host = document.getElementById("clock-glyph");
         const label = document.getElementById("clock-time");
+        const secHost = document.getElementById("clock-seconds");
+        let lastMinute = "";
         function tick() {
           const now = new Date();
           const hh = String(now.getHours()).padStart(2, "0");
           const mm = String(now.getMinutes()).padStart(2, "0");
-          host.replaceChildren(Iteris.glyph(hh + mm, { label: `Iteris node ${hh}${mm}`, strokeWidth: 2.2 }));
-          label.textContent = `${hh}:${mm}`;
-          setTimeout(tick, (60 - now.getSeconds()) * 1000 + 50);
+          const ss = String(now.getSeconds()).padStart(2, "0");
+          if (hh + mm !== lastMinute) {
+            host.replaceChildren(Iteris.glyph(hh + mm, { label: `Iteris node ${hh}${mm}`, strokeWidth: 2.2 }));
+            lastMinute = hh + mm;
+          }
+          secHost.replaceChildren(Iteris.glyph(ss, { label: `Seconds ${ss}`, strokeWidth: 3.2 }));
+          label.textContent = `${hh}:${mm}:${ss}`;
+          setTimeout(tick, 1000 - now.getMilliseconds() + 10);
         }
         tick();
       });
